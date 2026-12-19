@@ -1,0 +1,74 @@
+:root {
+  --paper: #f6f7f5;
+  --ink: #0e1b2c;
+  --muted: #4a5a6d;
+  --blue: #2774ae;
+  --gold: #ffc72c;
+  --line: #d3dae1;
+  --head: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Public Sans", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); }
+a { color: var(--blue); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.1; margin: 0; }
+main, .top, footer { max-width: 1060px; margin: 0 auto; padding-inline: 1.5rem; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.1rem; position: sticky; top: 0; background: var(--paper); z-index: 5; border-bottom: 1px solid var(--line); max-width: none; padding-inline: max(1.5rem, calc((100vw - 1060px) / 2 + 1.5rem)); }
+.mark { font: 800 1.25rem var(--head); color: var(--ink); text-decoration: none; background: var(--gold); padding: .1rem .5rem; }
+.top nav { display: flex; gap: 1.4rem; }
+.top nav a { color: var(--ink); text-decoration: none; font-weight: 500; }
+.top nav a:hover { color: var(--blue); }
+
+.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: center; padding-block: 5rem 4.5rem; }
+h1 { font-size: clamp(3rem, 7vw, 5.2rem); font-weight: 800; letter-spacing: -0.03em; }
+.lede { font-size: 1.25rem; color: var(--muted); max-width: 34ch; margin: 1.4rem 0 2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0; }
+.btn { padding: .65rem 1.2rem; border: 2px solid var(--ink); color: var(--ink); text-decoration: none; font-weight: 600; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { background: var(--blue); border-color: var(--blue); }
+
+.snapshot { padding: 1.5rem; background: #fff; border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--gold); }
+.snapshot h2 { font-size: 1.3rem; margin-bottom: 1rem; }
+.snapshot dl { margin: 0; }
+.snapshot dl > div { padding-block: .9rem; border-top: 1px solid var(--line); }
+.snapshot dt { font: 600 .95rem var(--body); color: var(--blue); margin-bottom: .35rem; }
+.snapshot dd { margin: 0 0 .5rem; font-weight: 600; }
+.snapshot dd span { display: block; font-weight: 400; color: var(--muted); font-size: .95rem; }
+
+section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
+h2 { font-size: 2rem; font-weight: 800; margin-bottom: 2rem; }
+.project { display: grid; grid-template-columns: 17rem 1fr; gap: 2.5rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+.project:first-of-type { border-top: 0; padding-top: 0; }
+.meta h3 { font-size: 1.35rem; margin-bottom: .5rem; }
+.meta p { margin: 0; color: var(--muted); font-size: .98rem; }
+.body { max-width: 62ch; }
+.summary { margin: 0 0 1rem; font-size: 1.15rem; }
+.body ul { padding-left: 1.2rem; margin: 1rem 0; }
+.body li { margin-bottom: .45rem; }
+.tags { color: var(--muted); font-size: .95rem; margin: 0 0 .5rem; }
+.repos { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: .5rem 0 0; font-weight: 600; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .75rem; margin: 1.25rem 0; }
+.facts div { border-left: 4px solid var(--gold); padding-left: .75rem; }
+.facts dt { font: 800 1.7rem var(--head); }
+.facts dd { margin: 0; color: var(--muted); font-size: .92rem; }
+
+.skills { margin: 0; }
+.skills div { display: grid; grid-template-columns: 17rem 1fr; gap: 2.5rem; padding-block: .85rem; border-top: 1px solid var(--line); }
+.skills div:first-child { border-top: 0; }
+.skills dt { font: 600 1.1rem var(--head); }
+.skills dd { margin: 0; }
+
+.big { font: 800 clamp(1.4rem, 4vw, 2.4rem) var(--head); }
+footer { padding-block: 2rem; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); max-width: none; padding-inline: max(1.5rem, calc((100vw - 1060px) / 2 + 1.5rem)); }
+
+@media (max-width: 820px) {
+  .hero { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 3rem; }
+  .project, .skills div { grid-template-columns: 1fr; gap: .5rem; }
+  .top nav { gap: .9rem; font-size: .95rem; }
+}
